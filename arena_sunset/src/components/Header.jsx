@@ -1,35 +1,38 @@
-
+import { Link, useNavigate } from "react-router-dom";
 import "./Header.css";
 import Button from "./Button";
 
 function Header() {
+  const navigate = useNavigate();
+
   return (
     <header>
       <nav>
         <div className="logo">
-          <img src="/images/logo.png" alt="Logo da arena" />
+          <Link to="/">
+            <img src="/images/logo.png" alt="Logo da arena" />
+          </Link>
         </div>
 
         <div className="nav-links">
-          <a href="#inicio">Home</a>
-          <a href="#modalidades">Modalidades</a>
-          <a href="#diferenciais">Diferenciais</a>
-          <a href="#contatos">Contatos</a>
+          <Link to="/">Home</Link>
+          <Link to="/clima">Clima na Arena</Link>
+          <Link to="/cadastro">Cadastro</Link>
         </div>
 
-        <div className="header-botoes">
-        <Button id="entrar-btn" texto="ENTRAR" />
-
-        <Button
-        id="cadastrar-btn"
-        texto="CADASTRAR-SE"
-        acao={() => {
-          document.getElementById("cadastro")?.scrollIntoView({
-            behavior: "smooth",
-          });
-        }}
+       <div className="header-botoes">
+          <Button
+            id="entrar-btn"
+            texto="ENTRAR"
+            acao={() => navigate("/login")}
           />
-      </div>
+
+          <Button
+            id="cadastrar-btn"
+            texto="CADASTRAR-SE"
+            acao={() => navigate("/cadastro")}
+          />
+        </div>
       </nav>
     </header>
   );

@@ -13,10 +13,15 @@ function Cadastro() {
   function handleSubmit(event) {
     event.preventDefault();
 
-    if (!nome.trim() || !email.trim() || !telefone.trim() || !modalidade) {
-      setMensagem("erro");
-      return;
-    }
+    if (
+    !nome.trim() ||
+    !email.includes("@") ||
+    telefone.replace(/\D/g, "").length < 10 ||
+    !modalidade
+  ) {
+    setMensagem("erro");
+    return;
+  }
 
     setMensagem("sucesso");
 

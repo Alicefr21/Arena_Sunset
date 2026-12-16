@@ -1,0 +1,119 @@
+.clima {
+  min-height: 75vh;
+  padding: 80px 8%;
+  background-color: #FDF5E6;
+  color: #0A2540;
+}
+
+.clima-conteudo {
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.clima-cabecalho {
+  text-align: center;
+  margin-bottom: 48px;
+}
+
+.clima-cabecalho h2 {
+  font-size: 46px;
+  color: #0A2540;
+  margin: 0 0 12px;
+}
+
+.clima-cabecalho p {
+  font-size: 16px;
+  color: #48515e;
+  margin: 0;
+}
+
+.clima-cards {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 24px;
+  margin-bottom: 32px;
+}
+
+.clima-card {
+  background-color: #101c2c;
+  color: #f4ead8;
+  padding: 36px 24px;
+  border-radius: 16px;
+  text-align: center;
+  box-shadow: 0 12px 30px rgba(16, 28, 44, 0.15);
+}
+
+.clima-icone {
+  font-size: 40px;
+  display: block;
+  margin-bottom: 12px;
+}
+
+.clima-card h3 {
+  font-size: 18px;
+  color: #FF6F00;
+  margin: 0 0 12px;
+}
+
+.clima-valor {
+  font-size: 42px;
+  font-weight: 700;
+  margin: 0;
+  color: #ffffff;
+}
+
+.clima-recomendacao {
+  padding: 28px 32px;
+  border-radius: 14px;
+  border-left: 6px solid #FF6F00;
+  background-color: #ffffff;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+}
+
+.clima-recomendacao.ideal {
+  border-left-color: #1B5E20;
+}
+
+.clima-recomendacao.alerta {
+  border-left-color: #FF6F00;
+}
+
+.clima-recomendacao h3 {
+  font-size: 22px;
+  margin: 0 0 10px;
+  color: #0A2540;
+}
+
+.clima-recomendacao p {
+  font-size: 16px;
+  line-height: 1.6;
+  margin: 0;
+  color: #48515e;
+}
+
+.clima-status,
+.clima-erro {
+  text-align: center;
+  font-size: 16px;
+  padding: 20px;
+  border-radius: 8px;
+}
+
+.clima-erro {
+  background-color: #FDECEC;
+  color: #C62828;
+}
+
+@media (max-width: 768px) {
+  .clima {
+    padding: 60px 6%;
+  }
+
+  .clima-cabecalho h2 {
+    font-size: 34px;
+  }
+
+  .clima-cards {
+    grid-template-columns: 1fr;
+  }
+}

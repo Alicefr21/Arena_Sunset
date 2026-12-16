@@ -1,26 +1,16 @@
-import "./App.css";
-import Cadastro from "./components/Cadastro";
-import Diferenciais from "./components/Diferenciais";
-import Footer from "./components/Footer";
-
+import { Outlet } from "react-router-dom";
 import Header from "./components/Header";
-import Hero from "./components/Hero";
-import Modalidades from "./components/Modalidades";
-
+import Footer from "./components/Footer";
 
 function App() {
   return (
-    <>
     <div className="App">
       <Header />
-      <Hero />
-      <Modalidades/>
-      <Diferenciais/>
-      <Cadastro/>
-      <Footer/>
-
-      </div>
-    </>
+      <main>
+        <Outlet />
+      </main>
+      <Footer />
+    </div>
   );
 }
 

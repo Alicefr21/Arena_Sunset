@@ -1,8 +1,10 @@
-
+import { useNavigate } from "react-router-dom";
 import "./Diferenciais.css";
 import Button from "./Button";
 
 function Diferenciais() {
+  const navigate = useNavigate();
+
   return (
     <section id="diferenciais" className="diferenciais">
       <div className="diferenciais-conteudo">
@@ -15,17 +17,11 @@ function Diferenciais() {
             a família toda.
           </p>
 
-        
           <Button
             id="diferenciais-cta"
             texto="VEM PARA A ARENA"
-            acao={() => {
-              document.getElementById("cadastro")?.scrollIntoView({
-                behavior: "smooth",
-              });
-            }}
+            acao={() => navigate("/cadastro")}
           />
-
         </div>
 
         <div className="diferenciais-grid">
