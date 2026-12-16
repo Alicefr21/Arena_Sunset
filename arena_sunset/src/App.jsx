@@ -5,7 +5,7 @@ import Footer from "./components/Footer";
 
 import Header from "./components/Header";
 import Hero from "./components/Hero";
-import Modalidades from "./components/modalidades";
+import Modalidades from "./components/Modalidades";
 
 
 function App() {
