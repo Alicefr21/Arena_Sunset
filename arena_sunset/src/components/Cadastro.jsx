@@ -1,4 +1,3 @@
-
 import { useState } from "react";
 import "./Cadastro.css";
 import Button from "./Button";
@@ -8,22 +7,38 @@ function Cadastro() {
   const [email, setEmail] = useState("");
   const [telefone, setTelefone] = useState("");
   const [modalidade, setModalidade] = useState("");
-  const [mensagem, setMensagem] = useState("");
+  const [sucesso, setSucesso] = useState(false);
+  const [erro, setErro] = useState("");
 
   function handleSubmit(event) {
     event.preventDefault();
+    setSucesso(false);
 
-    if (
-    !nome.trim() ||
-    !email.includes("@") ||
-    telefone.replace(/\D/g, "").length < 10 ||
-    !modalidade
-  ) {
-    setMensagem("erro");
-    return;
-  }
+    const emailValido = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim());
+    const apenasNumeros = telefone.replace(/\D/g, "");
 
-    setMensagem("sucesso");
+    if (!nome.trim()) {
+      setErro("Por favor, digite seu nome completo.");
+      return;
+    }
+
+    if (!emailValido) {
+      setErro("Digite um e-mail válido (exemplo: nome@email.com).");
+      return;
+    }
+
+    if (apenasNumeros.length < 10 || apenasNumeros.length > 11) {
+      setErro("Digite um telefone válido com DDD (10 ou 11 números).");
+      return;
+    }
+
+    if (!modalidade) {
+      setErro("Selecione uma modalidade de interesse.");
+      return;
+    }
+
+    setErro("");
+    setSucesso(true);
 
     setNome("");
     setEmail("");
@@ -48,7 +63,7 @@ function Cadastro() {
         <div className="cadastro-formulario">
           <h2>Faça seu Cadastro!</h2>
 
-          <form onSubmit={handleSubmit}  noValidate>
+          <form onSubmit={handleSubmit} noValidate>
             <div className="campo">
               <label htmlFor="nome">
                 Nome Completo <span>*</span>
@@ -72,7 +87,7 @@ function Cadastro() {
               <input
                 type="email"
                 id="email"
-                placeholder="Digite seu e-mail"
+                placeholder="exemplo@email.com"
                 value={email}
                 onChange={(event) => setEmail(event.target.value)}
                 required
@@ -87,7 +102,7 @@ function Cadastro() {
               <input
                 type="tel"
                 id="telefone"
-                placeholder="(00) 00000-0000"
+                placeholder="(88) 99999-9999"
                 value={telefone}
                 onChange={(event) => setTelefone(event.target.value)}
                 required
@@ -113,20 +128,20 @@ function Cadastro() {
             </div>
 
             <Button
-                id="cadastro-btn"
-                texto="CADASTRAR AGORA"
-                tipo="submit"
-                />
+              id="cadastro-btn"
+              texto="CADASTRAR AGORA"
+              tipo="submit"
+            />
 
-            {mensagem === "sucesso" && (
+            {sucesso && (
               <p className="mensagem-sucesso" role="status">
                 ✔️ Cadastro realizado com sucesso!
               </p>
             )}
 
-            {mensagem === "erro" && (
+            {erro && (
               <p className="mensagem-erro" role="alert">
-                ⚠️ Cadastro inválido. Preencha todos os campos obrigatórios.
+                ⚠️ {erro}
               </p>
             )}
           </form>
