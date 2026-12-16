@@ -1,0 +1,100 @@
+.mural {
+  min-height: 75vh;
+  padding: 80px 8%;
+  background-color: #FDF5E6;
+  color: #0A2540;
+}
+
+.mural-conteudo {
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.mural-cabecalho {
+  text-align: center;
+  margin-bottom: 48px;
+}
+
+.mural-cabecalho h2 {
+  font-size: 46px;
+  color: #0A2540;
+  margin: 0 0 12px;
+}
+
+.mural-cabecalho p {
+  font-size: 16px;
+  color: #48515e;
+  margin: 0;
+}
+
+.mural-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+.mural-card {
+  background-color: #101c2c;
+  color: #f4ead8;
+  padding: 28px 24px;
+  border-radius: 14px;
+  border-top: 4px solid #FF6F00;
+  box-shadow: 0 10px 24px rgba(16, 28, 44, 0.14);
+}
+
+.mural-tag {
+  display: inline-block;
+  font-size: 12px;
+  font-weight: 600;
+  color: #FF6F00;
+  margin-bottom: 12px;
+  text-transform: uppercase;
+}
+
+.mural-card h3 {
+  font-size: 18px;
+  line-height: 1.4;
+  margin: 0 0 12px;
+  color: #ffffff;
+  text-transform: capitalize;
+}
+
+.mural-card p {
+  font-size: 14px;
+  line-height: 1.6;
+  margin: 0;
+  color: #dce4e8;
+}
+
+.mural-status,
+.mural-erro {
+  text-align: center;
+  font-size: 16px;
+  padding: 20px;
+  border-radius: 8px;
+}
+
+.mural-erro {
+  background-color: #FDECEC;
+  color: #C62828;
+}
+
+@media (max-width: 900px) {
+  .mural-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .mural {
+    padding: 60px 6%;
+  }
+
+  .mural-cabecalho h2 {
+    font-size: 32px;
+  }
+
+  .mural-grid {
+    grid-template-columns: 1fr;
+  }
+}

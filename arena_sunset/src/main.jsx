@@ -7,6 +7,7 @@ import Home from "./routes/Home.jsx";
 import CadastroPage from "./routes/CadastroPage.jsx";
 import Clima from "./routes/Clima.jsx";
 import Login from "./routes/Login.jsx";
+import Mural from "./routes/Mural.jsx";
 
 const router = createBrowserRouter([
   {
@@ -27,6 +28,10 @@ const router = createBrowserRouter([
       {
         path: "/login",
         element: <Login />,
+      },
+      {
+        path: "/mural",
+        element: <Mural />,
       },
     ],
   },

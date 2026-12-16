@@ -15,10 +15,11 @@ function Header() {
         </div>
 
         <div className="nav-links">
-          <Link to="/">Home</Link>
-          <Link to="/clima">Clima na Arena</Link>
-          <Link to="/cadastro">Cadastro</Link>
-        </div>
+        <Link to="/">Home</Link>
+        <Link to="/clima">Clima na Arena</Link>
+        <Link to="/mural">Mural</Link>
+        <Link to="/cadastro">Cadastro</Link>
+      </div>
 
        <div className="header-botoes">
           <Button

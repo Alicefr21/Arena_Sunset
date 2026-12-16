@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import climaFetch from "../axios/config";
+import { climaFetch } from "../axios/config";
 import "./Clima.css";
 
 function Clima() {
